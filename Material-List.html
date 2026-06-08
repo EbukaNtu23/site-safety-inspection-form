@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Construction Materials Price List</title>
+    <style>
+        .search-container {
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: #fff;
+            font-family: Arial;
+            justify-content: center;
+            transition: background-color 0.5s;
+        }
+
+        table:hover {
+            background-color: #F5F5F5;
+        }
+
+        th {
+            border: 1px solid #333;
+            padding: 10px;
+            background: #4CAF50;
+            color: #fff;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <hgroup>
+        <h1>Description</h1>
+        <p>A quick reference for common building materials. Prices are approximate and for educational use. Always check
+            local suppliers for current rates</p>
+    </hgroup>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Search items...">
+        <ul id="itemList">
+            <li class="item">Concrete, Cement and Mortar</li>
+            <li class="item">Bricks, Blocks and Masonry</li>
+            <li class="item">Aggregates and Sand</li>
+            <li class="item">Timber and lumber</li>
+            <li class="item">Steel and Reinforcement</li>
+            <li class="item">Roofing and Damp Proofing</li>
+            <li class="item">Insulation</li>
+            <li class="item">Plumbing</li>
+            <li class="item">Electrical</li>
+            <li class="item">Plaster, Paint and Finishes</li>
+            <li class="item">Flooring and Tiling</li>
+            <li class="item">Fasteners and Fixings</li>
+        </ul>
+    </div>
+
+    <h1>Materials</h1>
+    
+    <div class="Concrete-cement-mortar">
+    <h2>Concrete, Cement and Mortar </h2>
+    <table class="CCM"><!--CCM refers to Concrete, Cement and Mortar-->
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Portland Cement (CEM I 42.5)</td>
+            <td>25kg bag</td>
+            <td>$4.50 - $6.00</td>
+            <td>Standard multipurpose cement</td>
+        </tr>
+        <tr>
+            <td>Ready-mix concrete (C20/25)</td>
+            <td>per m<sup>3</sup></td>
+            <td>$90 - $120</td>
+            <td>Delivered by truck</td>
+        </tr>
+        <tr>
+            <td>Mortar Mix</td>
+            <td>25kg bag</td>
+            <td>$5.00 - $7.50</td>
+            <td>For bricklaying</td>
+        </tr>
+        <tr>
+            <td>Lime Mortar</td>
+            <td>25kg bag</td>
+            <td>$8.00 - &12.00</td>
+            <td>For heritage work</td>
+        </tr>
+        <tr>
+            <td>Concrete Admixture</td>
+            <td>5 litre can</td>
+            <td>$10 - $15</td>
+            <td>Improves workability</td>
+        </tr>
+    </table>
+    </div>
+
+    <h2>Bricks, Blocks and Masonry</h2>
+    <table class="BBM"><!--BBM refers to Bricks, Blocks and Masonry -->
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Common clay brick</td>
+            <td>per brick</td>
+            <td>$0.40 - $0.80</td>
+            <td>Assumes bulk pack</td>
+        </tr>
+        <tr>
+            <td>Facing brick (wire cut)</td>
+            <td>per brick</td>
+            <td>$0.70 - $1.20</td>
+            <td>Aesthetic finish</td>
+        </tr>
+        <tr>
+            <td>Aerated concrete block (100mm)</td>
+            <td>per brick</td>
+            <td>$1.50 - $2.50</td>
+            <td>Insulating, lightweight</td>
+        </tr>
+        <tr>
+            <td>Dense concret block (100mm)</td>
+            <td>per block</td>
+            <td>$1.00 - $2.00</td>
+            <td>Load-bearing</td>
+        </tr>
+        <tr>
+            <td>Engineeering brick (Class B)</td>
+            <td>per brick</td>
+            <td>$0.90 - $1.50</td>
+            <td>Durable, low water asborption</td>
+        </tr>
+    </table>
+
+    <h2>Aggregates And Sand</h2>
+    <table class="AS"><!--AS refers to Aggregates and sand-->
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Building Sand</td>
+            <td>per tonne</td>
+            <td>$30 - $45</td>
+            <td>Soft sand for mortar</td>
+        </tr>
+        <tr>
+            <td>Sharp sand / Concreting sand</td>
+            <td>per tonne</td>
+            <td>$28 - $40</td>
+            <td>For concrete</td>
+        </tr>
+        <tr>
+            <td>20mm gravel / aggregate</td>
+            <td>per tonne</td>
+            <td>$35 -$50</td>
+            <td>Drainage and concrete</td>
+        </tr>
+        <tr>
+            <td>MOT Type 1 sub-base</td>
+            <td>per tonne</td>
+            <td>$25 - $35</td>
+            <td>Hardcore for paths / driveways </td>
+        </tr>
+        <tr>
+            <td>Ballast (sand/gravel mix)</td>
+            <td>per tonne</td>
+            <td>$30 - $42</td>
+            <td>For concrete mix</td>
+        </tr>
+    </table>
+
+    <h2>Timber and Lumber</h2>
+    <table class="TL"><!--TL refers to Timber and Lumber-->
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Softwood stud (CLS) 38*89mm</td>
+            <td>per metre</td>
+            <td>$1.20 - $2.00</td>
+            <td>Framing timber</td>
+        </tr>
+        <tr>
+            <td>Treated sawn timber 50*100mm</td>
+            <td>per metre</td>
+            <td>$2.50 - $4.00</td>
+            <td>Outdoor construction</td>
+        </tr>
+        <tr>
+            <td>Structural plywood 18mm (2440*1220mm)</td>
+            <td>per sheet</td>
+            <td>$35 - $50</td>
+            <td>Flooring / sheathing</td>
+        </tr>
+        <tr>
+            <td>OSB3 18mm (2440*1220mm)</td>
+            <td>per sheet</td>
+            <td>$20 - $30</td>
+            <td>Robust sheathing</td>
+        </tr>
+        <tr>
+            <td>Skirting board (MDF) 18*119mm</td>
+            <td>per 2.4m length</td>
+            <td>&8 - &15</td>
+            <td>Finish carpentry</td>
+        </tr>
+    </table>
+
+    <h2>Steel and Reinforcement</h2>
+    <table class="SR"><!--SR refers to Steaal and Reinforcement-->
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Rebar T10 (10mm diam.)</td>
+            <td>per metre</td>
+            <td>$1.00 - $1.80</td>
+            <td>For reinforced concrete</td>
+        </tr>
+        <tr>
+            <td>Rebar T16 (16mm diam.)</td>
+            <td>per metre</td>
+            <td>$2.00 - $3.50</td>
+            <td>Heavier reinforcement</td>
+        </tr>
+        <tr>
+            <td>Steel mesh A142(2.4m*4.8m)</td>
+            <td>per sheet</td>
+            <td>$30 - $55</td>
+            <td>Slab reinforcement</td>
+        </tr>
+        <tr>
+            <td>Universal Beam (203*102*23)</td>
+            <td>per metre</td>
+            <td>$40 - $55</td>
+            <td>Structural steelwork</td>
+        </tr>
+        <tr>
+            <td>Steel angle 50*50*6mm</td>
+            <td>per metre</td>
+            <td>$6 - $10</td>
+            <td>Brackets, frames</td>
+        </tr>
+    </table>
+
+    <h2>Roofing and Damp Proofing</h2><!--RBP refers to roofing and damp proofing-->
+
+    <table class="RBP">
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Concrete roof tile (interlocking)</td>
+            <td>per tile</td>
+            <td>$0.80 - $1.40</td>
+            <td>Covers -10 tiles/m<sup>2</sup></td>
+        </tr>
+        <tr>
+            <td>Slate roog tile (natural)</td>
+            <td>per tile</td>
+            <td>$1.50 - $3.00</td>
+            <td>Varies by size</td>
+        </tr>
+        <tr>
+            <td>Breathable roofing felt</td>
+            <td>per roll</td>
+            <td>$40 - $70</td>
+            <td>Underlay</td>
+        </tr>
+        <tr>
+            <td>Damp proof course (DPC) 100mm * 30m</td>
+            <td>per roll</td>
+            <td>$10 - $18</td>
+            <td>For walls</td>
+        </tr>
+        <tr>
+            <td>Self-adhesive flashing tape 150mm * 10m</td>
+            <td>per roll</td>
+            <td>$12 -$20</td>
+            <td>Sealing joints</td>
+        </tr>
+    </table>
+
+    <h2>Insulation</h2>
+    <table class="insulation">
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>PIR insulation board 50mm (2400*1200mm)</td>
+            <td>per board</td>
+            <td>$15-$25</td>
+            <td>High performance</td>
+        </tr>
+        <tr>
+            <td>Glass mineral wool roll 100mm (7.25m<sup>2</sup>)</td>
+            <td>per roll</td>
+            <td>$20 - $30</td>
+            <td>Loft insulation</td>
+        </tr>
+        <tr>
+            <td>Rock mineral wool slab 50mm (1200*600mm)</td>
+            <td>per slab</td>
+            <td>$3 - $5</td>
+            <td>Acoustic/fire</td>
+        </tr>
+        <tr>
+            <td>Expanded polystryene (EPS) 50 mm sheet</td>
+            <td>per sheet</td>
+            <td>$5 - $9</td>
+            <td>Budget insulation</td>
+        </tr>
+        <tr>
+            <td>Multifoil insulation 1.2m*10m roll</td>
+            <td>per roll</td>
+            <td>$30 - $45</td>
+            <td>Thin, reflective</td>
+        </tr>
+    </table>
+
+    <h2>Plumbing</h2>
+    <table class="Plumbing">
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Copper pipe 15mm</td>
+            <td>per metre</td>
+            <td>$3 - $5</td>
+            <td>Domestic water</td>
+        </tr>
+        <tr>
+            <td>Push-fit PEX pipe 15mm</td>
+            <td>per metre</td>
+            <td>$1.50 - $2.50</td>
+            <td>Easier installation</td>
+        </tr>
+        <tr>
+            <td>Soil pipe 110mm (PVC)</td>
+            <td>per 3m length</td>
+            <td>$10 - $18</td>
+            <td>Undergorund drainage</td>
+        </tr>
+        <tr>
+            <td>Compression stop valve 15mm</td>
+            <td>each</td>
+            <td>$5 - $9</td>
+            <td>Isolate appliances</td>
+        </tr>
+        <tr>
+            <td>PTFE tape 12m roll</td>
+            <td>per roll</td>
+            <td>$0.50 - $1.50</td>
+            <td>Thread sealant</td>
+        </tr>
+    </table>
+
+    <h2>Electrical</h2>
+    <table class="table">
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Twin & earth cable 2.5mm<sup>2</sup></td>
+            <td>per metre</td>
+            <td>$0.80 - $1.50</td>
+            <td>Socket circuits</td>
+        </tr>
+        <tr>
+            <td>PVC conduit 20mm</td>
+            <td>per 3m length</td>
+            <td>$2 -$4</td>
+            <td>Surface wiring</td>
+        </tr>
+        <tr>
+            <td>13A double switched socket</td>
+            <td>each</td>
+            <td>$2.50 - $5.00</td>
+            <td>Standard white</td>
+        </tr>
+        <tr>
+            <td>Consumer unit (10-way)</td>
+            <td>each</td>
+            <td>$40 - $70</td>
+            <td>Domestic distributioon board</td>
+        </tr>
+        <tr>
+            <td>Earth rod 1.2m copperbond</td>
+            <td>each</td>
+            <td>$12 - $20</td>
+            <td>for TT systems</td>
+        </tr>
+    </table>
+
+    <h2>Plaster, Paint and Finishes</h2>
+    <table class="PPF">
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Multi-finish plaster</td>
+            <td>25 kg bag</td>
+            <td>$7 - $10</td>
+            <td>Skim Coat</td>
+        </tr>
+        <tr>
+            <td>Bonding plaster</td>
+            <td>25 kg bag</td>
+            <td>$8 - $12</td>
+            <td>Undercoat</td>
+        </tr>
+        <tr>
+            <td>Emulsion paint (white matt)</td>
+            <td>10 litre tub</td>
+            <td>$20 - $35</td>
+            <td>Ceilings, walls</td>
+        </tr>
+        <tr>
+            <td>Masonry paint</td>
+            <td>10 litre tub</td>
+            <td>$25 - $40</td>
+            <td>External Walls</td>
+        </tr>
+        <tr>
+            <td>Ceramic wall tie (200*200mm)</td>
+            <td>per tile</td>
+            <td>$0.30 - $0.80</td>
+            <td>Budget finish</td>
+        </tr>
+    </table>
+
+    <h2>Flooring and Tiling</h2>
+    <table class="FT"><!--FH refers to flooring and tiling-->
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Laminate flooring 8mm</td>
+            <td>per m<sup>2</sup></td>
+            <td>$6 -$12</td>
+            <td>Easy-fit</td>
+        </tr>
+        <tr>
+            <td>Porcelain floor tile (600*600mm)</td>
+            <td>per tile</td>
+            <td>$3 -$7</td>
+            <td>Hard-wearing</td>
+        </tr>
+        <tr>
+            <td>Underlay (fibreboard) 5mm</td>
+            <td>per m<sup>2</sup></td>
+            <td>$2 - $4</td>
+            <td>For laminate</td>
+        </tr>
+        <tr>
+            <td>Tile adhesive (ready-mixed)</td>
+            <td>20 kg bag</td>
+            <td>$15 -$25</td>
+            <td>Powder to mix</td>
+        </tr>
+        <tr>
+            <td>Grout (flexible) 5kg</td>
+            <td>per tub</td>
+            <td>$6 - $12</td>
+            <td>For floor tiles</td>
+        </tr>
+    </table>
+
+    <h2>Fasteners and Fixings</h2>
+    <table class="FF"><!--FF refers to fasteners and fixture-->
+        <tr>
+            <th>Material Name</th>
+            <th>Unit</th>
+            <th>Price Per Unit</th>
+            <th>Notes</th>
+        </tr>
+        <tr>
+            <td>Woodscre (5*100mm) box 200</td>
+            <td>per box</td>
+            <td>$6 - $10</td>
+            <td>General joinery</td>
+        </tr>
+        <tr>
+            <td>Masonry anchor (M**80)</td>
+            <td>per 10 pack</td>
+            <td>$3 - $5</td>
+            <td>Brick/concrete</td>
+        </tr>
+        <tr>
+            <td>Nail plate 75*150mm</td>
+            <td>each</td>
+            <td>$0.50 - $1.00</td>
+            <td>Truss joining</td>
+        </tr>
+        <tr>
+            <td>Expanding foam 750ml can</td>
+            <td>per can</td>
+            <td>$5 - $9</td>
+            <td>Gap filing</td>
+        </tr>
+        <tr>
+            <td>Silicone sealant 310ml cartridge</td>
+            <td>each</td>
+            <td>$3 - $6</td>
+            <td>Sanitary, weatherproof</td>
+        </tr>
+    </table>
+</body>
+
+</html>

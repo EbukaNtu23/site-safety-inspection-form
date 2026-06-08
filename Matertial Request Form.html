@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Matertial Request form</title>
+    </head>
+
+    <body>
+        <h1>Material Request Form</h1>
+        <form action="/submit_material_request" method="post">
+            <label for="requester_name">Requester Name:</label><br>
+            <input type="text" id="requester_name" name="requester_name" placeholder="Enter your full name" required><br><br>
+
+            <label for="department">Department:</label><br>
+            <input type="text" id="department" name="department" placeholder="Enter your department" required><br><br>
+
+            <label for="material_type">Material Type:</label><br>
+            <select id="material_type" name="material_type" required>
+                <option value="Concrete">Concrete</option>
+                <option value="Steel">Steel</option>
+                <option value="Wood">Wood</option>
+                <option value="Bricks">Bricks</option>
+                <option value="Glass">Glass</option>
+                <option value="Other">Other</option>
+            </select><br><br>
+
+            <label for="quantity">Quantity:</label><br>
+            <input type="number" id="quantity" name="quantity" min="1" required><br><br>
+
+            <label for="urgency_level">Urgency Level:</label><br>
+            <input type="radio" id="high" name="urgency_level" value="High" required>
+            <label for="high">High</label><br>
+            <input type="radio" id="medium" name="urgency_level" value="Medium">
+            <label for="medium">Medium</label><br>
+            <input type="radio" id="low" name="urgency_level" value="Low">
+            <label for="low">Low</label><br><br>
+
+            <label for="justification">Justification for Request:</label><br>
+            <textarea id="justification" name="justification" rows="4" cols="50" placeholder="Provide justification for the material request" required></textarea><br><br>
+
+            <label for="required_by_date">Required By Date:</label><br>
+            <input type="date" id="required_by_date" name="required_by_date" required><br><br>
+
+            <input type="submit" value="Submit Request">
+            <input type="reset" value="Reset">
+        </form>
+    </body>
+</html>
+</html>

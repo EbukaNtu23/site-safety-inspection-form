@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Site Safety Inspection Form</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 100px;
+            }
+
+            h1, h2 {
+                color: #2E8B57;
+                text-align: center;
+            }
+
+            section {
+                width: 600px;
+                border: 15px solid green;
+                padding: 50px;
+                margin: 20px;
+                margin: auto
+            }
+
+            label {
+                font-weight: bold;
+            }
+            input:focus {
+                background-color: lightblue;
+            }
+
+            input, select, textarea {
+                width: 100%;
+                margin: 8px 0;
+                padding: 10px;
+                border: 1px solid #ccc; 
+                border-radius: 100px;
+                resize: none;
+            }
+
+            input[type="submit"] {
+                background-color: #99ad41;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+            input[type="submit"]:hover {
+                background-color: #45a049;
+            }
+        </style>
+
+    </head>
+
+    <body>
+        <h1>Site Safety Inspection Form</h1>
+
+        <section>
+            <h2>Definitions and Terminology</h2>
+            <p><strong>Accident:</strong> An unfortunate incident that happens unintentionally or by mistake, usually resulting in injury or damage.</p>
+            <p><strong>First Aid:</strong> Emergency help given to those who are sick or injured until professional medical treatment is available.</p>
+            <p><strong>Hazard:</strong> A source of or exposure to danger.</p>
+            <p><strong>Risk Assessment:</strong> A program to determine any risk associated with any hazard at a construction site, identifying steps to remove, reduce, or control such hazards.</p>
+            <p><strong>Fall Prevention Equipment:</strong> Equipment used to prevent persons from falling from an elevated position, such as harnesses, guardrails, and barricades.</p>
+        </section>
+
+        <!-- Enhanced Form with Detailed Survey Questions -->
+        <form action="/submit_inspection" method="post">
+            <label for="Inspector_Name">Inspector Name:</label><br>
+            <input type="text" id="Inspector_Name" name="Inspector_Name" placeholder="Enter inspector name" required><br><br>
+
+            <label for="email">Email:</label><br>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+
+            <label for="Date_of_Inspection">Date of Inspection:</label><br>
+            <input type="date" id="Date_of_Inspection" name="Date_of_Inspection" required><br><br>
+
+            <label for="Safety_Issues_Found">Safety Issues Found:</label><br>
+            <textarea id="Safety_Issues_Found" name="Safety_Issues_Found" rows="4" cols="50" placeholder="Describe any safety issues found" required></textarea><br><br>
+
+            <label for="Upload_Photo_of_Hazard">Upload Photo of Hazard:</label><br>
+            <input type="file" id="Upload_Photo_of_Hazard" name="Upload_Photo_of_Hazard" accept="image/*"><br><br>
+
+            <label for="Rating_of_Safety_Safety">Rating of Site Safety</label><br>
+            <input type="range" id="Rating_of_Safety_Safety" name="Rating_of_Safety_Safety" min="1" max="10" step="1" value="5" oninput="this.nextElementSibling.value = this.value">
+            <output>5</output><br><br>
+
+            <!-- New fields based on safety considerations -->
+            <label for="Safety_Clothing">Was appropriate safety clothing worn? (e.g., hard hats, gloves, goggles)</label><br>
+            <select id="Safety_Clothing" name="Safety_Clothing" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <label for="Safety_Equipment">Was safety equipment in good condition? (e.g., harness, ear plugs)</label><br>
+            <select id="Safety_Equipment" name="Safety_Equipment" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <label for="Fire_Prevention">Were fire prevention measures in place? (e.g., extinguishers, escape routes)</label><br>
+            <textarea id="Fire_Prevention" name="Fire_Prevention" rows="3" cols="50" placeholder="Describe fire prevention measures" required></textarea><br><br>
+
+            <label for="Electrical_Safety">Was electrical safety maintained? (e.g., no exposed wires)</label><br>
+            <select id="Electrical_Safety" name="Electrical_Safety" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <label for="General_Site_Safety">General site safety observations:</label><br>
+            <textarea id="General_Site_Safety" name="General_Site_Safety" rows="4" cols="50" placeholder="Describe general site safety observations" required></textarea><br><br>
+
+            <!-- New detailed survey sections -->
+            <h2>Safety Clothing and Equipment</h2>
+            <label for="Hard_Hat">Was a hard hat worn?</label><br>
+            <select id="Hard_Hat" name="Hard_Hat" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <label for="Safety_Shoes">Were safety shoes worn?</label><br>
+            <select id="Safety_Shoes" name="Safety_Shoes" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <h2>Fire Safety</h2>
+            <label for="Fire_Extinguishers">Were fire extinguishers available and functional?</label><br>
+            <select id="Fire_Extinguishers" name="Fire_Extinguishers" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <label for="Escape_Routes">Were escape routes clearly marked?</label><br>
+            <select id="Escape_Routes" name="Escape_Routes" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <h2>Electrical Safety</h2>
+            <label for="Exposed_Wires">Were there any exposed wires?</label><br>
+            <select id="Exposed_Wires" name="Exposed_Wires" required>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select><br><br>
+
+            <h2>General Observations</h2>
+            <label for="General_Observations">Please provide any additional observations:</label><br>
+            <textarea id="General_Observations" name="General_Observations" rows="4" cols="50" placeholder="Describe any other safety observations" required></textarea><br><br>
+
+            <!-- Submit button -->
+            <input type="submit" value="Submit Inspection">
+        </form>
+
+        <!-- Images Section can go add fonts to this section to make it cooler -->
+        <section>
+            <h2>Safety Images</h2>
+            <img src="images/safety/hard_hat.jpg" alt="Hard Hat" style="width:100px;height:auto;">
+            <img src="images/safety/safety_shoes.jpg" alt="Safety Shoes" style="width:100px;height:auto;">
+            <img src="images/safety/fire_extinguisher.jpg" alt="Fire Extinguisher" style="width:100px;height:auto;">
+        </section>
+
+        <!-- Added responsive styling -->
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: #f4f4f9;
+            }
+
+            form {
+                max-width: 600px;
+                margin: 20px auto;
+                padding: 20px;
+                background: #fff;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+
+            label {
+                font-weight: bold;
+            }
+
+            input, select, textarea {
+                width: 100%;
+                margin: 8px 0;
+                padding: 10px;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+            }
+
+            input[type="submit"] {
+                background-color: #4CAF50;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+            input[type="submit"]:hover {
+                background-color: #45a049;
+            }
+        </style>
+    </body>
+</html>

@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Construction Project Registry | AEC Industry Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5f7a;
+            --secondary-color: #57c5b6;
+            --accent-color: #ff9a3c;
+            --danger-color: #ff6b6b;
+            --success-color: #2ecc71;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --gray-color: #95a5a6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 25px 0;
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        .app-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+
+        @media (max-width: 992px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Styling */
+        .form-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .form-section:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .section-title i {
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--danger-color);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(87, 197, 182, 0.2);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-with-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-color);
+        }
+
+        .input-with-icon input, .input-with-icon select {
+            padding-left: 45px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input {
+            width: auto;
+        }
+
+        /* File Upload */
+        .file-upload-container {
+            border: 2px dashed #ddd;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .file-upload-container:hover {
+            border-color: var(--secondary-color);
+        }
+
+        .file-upload-container i {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .file-list {
+            margin-top: 20px;
+        }
+
+        .file-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+
+        .file-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-name i {
+            color: var(--primary-color);
+        }
+
+        .remove-file {
+            color: var(--danger-color);
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 3px;
+            background-color: var(--secondary-color);
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .step.active .step-number {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .step.completed .step-number {
+            background-color: var(--success-color);
+        }
+
+        .step-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+            text-align: center;
+        }
+
+        .step.active .step-label {
+            color: var(--dark-color);
+            font-weight: 600;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .dashboard h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background-color: var(--light-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+
+        .project-summary {
+            background-color: #f9f9f9;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #144b61;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            border: 1px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-accent:hover {
+            background-color: #e8892e;
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        /* Validation Messages */
+        .validation-message {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .error {
+            color: var(--danger-color);
+        }
+
+        .success {
+            color: var(--success-color);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--gray-color);
+        }
+
+        .modal-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .dashboard, .button-group, .progress-steps {
+                display: none;
+            }
+            
+            .form-section {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-section {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-hard-hat"></i> Advanced Construction Project Registry</h1>
+            <p>A comprehensive platform for registering and managing construction projects with industry-specific requirements and compliance tracking.</p>
+        </header>
+
+        <div class="progress-steps">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <div class="step-label">Project Details</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div class="step-label">Contractor Info</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div class="step-label">Specifications</div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <div class="step-label">Documents</div>
+            </div>
+            <div class="step" id="step5">
+                <div class="step-number">5</div>
+                <div class="step-label">Review</div>
+            </div>
+        </div>
+
+        <div class="app-container">
+            <div class="form-content">
+                <form id="constructionForm">
+                    <!-- Step 1: Project Details -->
+                    <div class="form-section step-content active" id="step1Content">
+                        <div class="section-title">
+                            <i class="fas fa-project-diagram"></i>
+                            <h2>Project Details</h2>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="projectName" class="required">Project Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-tasks"></i>
+                                    <input type="text" id="projectName" name="projectName" placeholder="Enter project name" required>
+                                </div>
+                                <div class="validation-message" id="projectNameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="projectType" class="required">Project Type</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-building"></i>
+                                    <select id="projectType" name="projectType" required>
+                                        <option value="">Select project type</option>
+                                        <option value="residential">Residential</option>
+                                        <option value="commercial">Commercial</option>
+                                        <option value="industrial">Industrial</option>
+                                        <option value="infrastructure">Infrastructure</option>
+                                        <option value="institutional">Institutional</option>
+                                        <option value="mixed-use">Mixed-Use</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="location" class="required">Project Location</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <input type="text" id="location" name="location" placeholder="Full address of the project" required>
+                                </div>
+                                <div class="validation-message" id="locationError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="siteArea" class="required">Site Area (sq ft)</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-ruler-combined"></i>
+                                    <input type="number" id="siteArea" name="siteArea" min="100" step="0.01" placeholder="e.g., 10000" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="startDate" class="required">Start Date</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <input type="date" id="startDate" name="startDate" required>
+                                </div>
+                                <div class="validation-message" id="startDateError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="endDate">Estimated Completion Date</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                    <input type="date" id="endDate" name="endDate">
+                                </div>
+                                <div class="validation-message" id="endDateError"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="budget" class="required">Total Budget (USD)</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                    <input type="number" id="budget" name="budget" min="1000" step="0.01" placeholder="e.g., 500000" required>
+                                </div>
+                                <div class="validation-message" id="budgetError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="projectValue" class="required">Project Value (USD)</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                    <input type="number" id="projectValue" name="projectValue" min="1000" step="0.01" placeholder="e.g., 750000" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Contractor Information -->
+                    <div class="form-section step-content" id="step2Content">
+                        <div class="section-title">
+                            <i class="fas fa-user-hard-hat"></i>
+                            <h2>Contractor Information</h2>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contractorName" class="required">Contractor Name</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                    <input type="text" id="contractorName" name="contractorName" placeholder="Legal business name" required>
+                                </div>
+                                <div class="validation-message" id="contractorNameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="licenseNumber" class="required">License Number</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-id-card"></i>
+                                    <input type="text" id="licenseNumber" name="licenseNumber" placeholder="State-issued license number" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contractorEmail" class="required">Contact Email</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="contractorEmail" name="contractorEmail" placeholder="email@company.com" required>
+                                </div>
+                                <div class="validation-message" id="contractorEmailError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="contractorPhone" class="required">Contact Phone</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" id="contractorPhone" name="contractorPhone" placeholder="(123) 456-7890" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="yearsExperience" class="required">Years of Experience</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-history"></i>
+                                    <input type="number" id="yearsExperience" name="yearsExperience" min="0" max="100" placeholder="e.g., 15" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="specialization" class="required">Primary Specialization</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-tools"></i>
+                                    <select id="specialization" name="specialization" required>
+                                        <option value="">Select specialization</option>
+                                        <option value="general">General Contractor</option>
+                                        <option value="electrical">Electrical</option>
+                                        <option value="plumbing">Plumbing</option>
+                                        <option value="carpentry">Carpentry</option>
+                                        <option value="concrete">Concrete</option>
+                                        <option value="roofing">Roofing</option>
+                                        <option value="hvac">HVAC</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Insurance Coverage</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="liabilityInsurance" name="insurance" value="liability">
+                                    <label for="liabilityInsurance">General Liability</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="workersComp" name="insurance" value="workersComp">
+                                    <label for="workersComp">Worker's Compensation</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="autoInsurance" name="insurance" value="auto">
+                                    <label for="autoInsurance">Auto Insurance</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="builderRisk" name="insurance" value="builderRisk">
+                                    <label for="builderRisk">Builder's Risk</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Project Specifications -->
+                    <div class="form-section step-content" id="step3Content">
+                        <div class="section-title">
+                            <i class="fas fa-drafting-compass"></i>
+                            <h2>Project Specifications</h2>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="buildingHeight" class="required">Building Height (ft)</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <input type="number" id="buildingHeight" name="buildingHeight" min="1" step="0.1" placeholder="e.g., 45.5" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="floors" class="required">Number of Floors</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-layer-group"></i>
+                                    <input type="number" id="floors" name="floors" min="1" max="200" placeholder="e.g., 12" required>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="constructionMethod" class="required">Primary Construction Method</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-toolbox"></i>
+                                    <select id="constructionMethod" name="constructionMethod" required>
+                                        <option value="">Select method</option>
+                                        <option value="wood-frame">Wood Frame</option>
+                                        <option value="steel-frame">Steel Frame</option>
+                                        <option value="concrete">Concrete</option>
+                                        <option value="modular">Modular/Prefab</option>
+                                        <option value="masonry">Masonry</option>
+                                        <option value="composite">Composite</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="sustainabilityRating">Sustainability Rating</label>
+                                <div class="input-with-icon">
+                                    <i class="fas fa-leaf"></i>
+                                    <select id="sustainabilityRating" name="sustainabilityRating">
+                                        <option value="">Not rated</option>
+                                        <option value="leed-certified">LEED Certified</option>
+                                        <option value="leed-silver">LEED Silver</option>
+                                        <option value="leed-gold">LEED Gold</option>
+                                        <option value="leed-platinum">LEED Platinum</option>
+                                        <option value="energy-star">Energy Star</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="materials">Primary Building Materials</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="materialConcrete" name="materials" value="concrete">
+                                    <label for="materialConcrete">Concrete</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="materialSteel" name="materials" value="steel">
+                                    <label for="materialSteel">Steel</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="materialWood" name="materials" value="wood">
+                                    <label for="materialWood">Wood</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="materialBrick" name="materials" value="brick">
+                                    <label for="materialBrick">Brick</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="materialGlass" name="materials" value="glass">
+                                    <label for="materialGlass">Glass</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="materialComposite" name="materials" value="composite">
+                                    <label for="materialComposite">Composite</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="projectDescription">Project Description</label>
+                            <textarea id="projectDescription" name="projectDescription" rows="4" placeholder="Detailed description of the project scope, design, and unique features..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Documentation -->
+                    <div class="form-section step-content" id="step4Content">
+                        <div class="section-title">
+                            <i class="fas fa-file-contract"></i>
+                            <h2>Required Documentation</h2>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Upload Required Documents</label>
+                            <div class="file-upload-container" id="dropArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag and drop files here or click to browse</p>
+                                <p><small>Supported formats: PDF, DOC, DOCX, JPG, PNG (Max size: 10MB each)</small></p>
+                                <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" style="display: none;">
+                                <button type="button" class="btn btn-secondary" id="browseBtn" style="margin-top: 15px;">
+                                    <i class="fas fa-folder-open"></i> Browse Files
+                                </button>
+                            </div>
+                            
+                            <div class="file-list" id="fileList">
+                                <!-- Files will be listed here dynamically -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Required Documents Checklist</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="docBuildingPermit" name="requiredDocs" value="buildingPermit">
+                                    <label for="docBuildingPermit">Building Permit</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="docSitePlan" name="requiredDocs" value="sitePlan">
+                                    <label for="docSitePlan">Site Plan</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="docArchitecturalDrawings" name="requiredDocs" value="architecturalDrawings">
+                                    <label for="docArchitecturalDrawings">Architectural Drawings</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="docStructuralCalculations" name="requiredDocs" value="structuralCalculations">
+                                    <label for="docStructuralCalculations">Structural Calculations</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="docNoticeIncorporation" name="requiredDocs" value="noticeIncorporation">
+                                    <label for="docNoticeIncorporation">Notice of Incorporation</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="docInsuranceCertificate" name="requiredDocs" value="insuranceCertificate">
+                                    <label for="docInsuranceCertificate">Insurance Certificate</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="additionalNotes">Additional Notes</label>
+                            <textarea id="additionalNotes" name="additionalNotes" rows="3" placeholder="Any additional information about the project or documentation..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Review -->
+                    <div class="form-section step-content" id="step5Content">
+                        <div class="section-title">
+                            <i class="fas fa-clipboard-check"></i>
+                            <h2>Review & Submit</h2>
+                        </div>
+                        
+                        <div class="form-group">
+                            <p>Please review all information before submitting your construction project registration. Once submitted, you will receive a confirmation email with your project reference number.</p>
+                            
+                            <div class="project-summary" id="reviewSummary">
+                                <!-- Summary will be populated by JavaScript -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="termsAgreement" name="termsAgreement" required>
+                                <label for="termsAgreement" class="required">I certify that all information provided is accurate and complete to the best of my knowledge. I agree to the terms and conditions of construction project registration.</label>
+                            </div>
+                            <div class="validation-message" id="termsError"></div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" id="prevBtn">
+                            <i class="fas fa-arrow-left"></i> Previous
+                        </button>
+                        
+                        <div>
+                            <button type="button" class="btn btn-secondary" id="saveDraftBtn">
+                                <i class="fas fa-save"></i> Save Draft
+                            </button>
+                            <button type="button" class="btn btn-accent" id="nextBtn">
+                                Next <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn" style="display: none;">
+                                <i class="fas fa-paper-plane"></i> Submit Registration
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="dashboard">
+                <h2><i class="fas fa-chart-bar"></i> Project Dashboard</h2>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-value" id="totalBudget">$0</div>
+                        <div class="stat-label">Total Budget</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="projectValue">$0</div>
+                        <div class="stat-label">Project Value</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="durationDays">0</div>
+                        <div class="stat-label">Duration (Days)</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="completionPercent">0%</div>
+                        <div class="stat-label">Form Complete</div>
+                    </div>
+                </div>
+                
+                <div class="project-summary">
+                    <h3><i class="fas fa-info-circle"></i> Quick Summary</h3>
+                    <div class="summary-item">
+                        <span>Project Type:</span>
+                        <span id="summaryType">Not specified</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Contractor:</span>
+                        <span id="summaryContractor">Not specified</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Location:</span>
+                        <span id="summaryLocation">Not specified</span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Status:</span>
+                        <span id="summaryStatus">In Progress</span>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-secondary" id="previewBtn" style="width: 100%; margin-top: 20px;">
+                    <i class="fas fa-eye"></i> Preview Submission
+                </button>
+                
+                <button type="button" class="btn btn-secondary" id="printBtn" style="width: 100%; margin-top: 10px;">
+                    <i class="fas fa-print"></i> Print Form
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Preview -->
+    <div class="modal" id="previewModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 class="modal-title">Submission Preview</h2>
+            <div id="previewContent">
+                <!-- Preview content will be populated by JavaScript -->
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button type="button" class="btn btn-primary" id="confirmSubmitBtn">
+                    <i class="fas fa-check-circle"></i> Confirm Submission
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Main Application State
+        const state = {
+            currentStep: 1,
+            totalSteps: 5,
+            formData: {},
+            uploadedFiles: []
+        };
+
+        // DOM Elements
+        const stepElements = document.querySelectorAll('.step');
+        const stepContentElements = document.querySelectorAll('.step-content');
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const saveDraftBtn = document.getElementById('saveDraftBtn');
+        const previewBtn = document.getElementById('previewBtn');
+        const printBtn = document.getElementById('printBtn');
+        const fileInput = document.getElementById('fileInput');
+        const browseBtn = document.getElementById('browseBtn');
+        const dropArea = document.getElementById('dropArea');
+        const fileList = document.getElementById('fileList');
+        const previewModal = document.getElementById('previewModal');
+        const closeModal = document.getElementById('closeModal');
+        const confirmSubmitBtn = document.getElementById('confirmSubmitBtn');
+        const form = document.getElementById('constructionForm');
+
+        // Dashboard elements
+        const totalBudgetEl = document.getElementById('totalBudget');
+        const projectValueEl = document.getElementById('projectValue');
+        const durationDaysEl = document.getElementById('durationDays');
+        const completionPercentEl = document.getElementById('completionPercent');
+        const summaryTypeEl = document.getElementById('summaryType');
+        const summaryContractorEl = document.getElementById('summaryContractor');
+        const summaryLocationEl = document.getElementById('summaryLocation');
+
+        // Initialize the application
+        function init() {
+            // Load saved draft if exists
+            loadDraft();
+            
+            // Set minimum date for start date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('startDate').min = today;
+            
+            // Update dashboard
+            updateDashboard();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Update progress bar
+            updateProgressBar();
+        }
+
+        // Set up all event listeners
+        function setupEventListeners() {
+            // Navigation buttons
+            prevBtn.addEventListener('click', goToPreviousStep);
+            nextBtn.addEventListener('click', goToNextStep);
+            saveDraftBtn.addEventListener('click', saveDraft);
+            previewBtn.addEventListener('click', showPreview);
+            printBtn.addEventListener('click', printForm);
+            
+            // Form submission
+            form.addEventListener('submit', handleFormSubmit);
+            
+            // File upload
+            browseBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop for files
+            dropArea.addEventListener('dragover', handleDragOver);
+            dropArea.addEventListener('drop', handleFileDrop);
+            
+            // Modal
+            closeModal.addEventListener('click', () => previewModal.style.display = 'none');
+            confirmSubmitBtn.addEventListener('click', confirmSubmission);
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === previewModal) {
+                    previewModal.style.display = 'none';
+                }
+            });
+            
+            // Real-time validation for key fields
+            document.getElementById('projectName').addEventListener('blur', validateProjectName);
+            document.getElementById('location').addEventListener('blur', validateLocation);
+            document.getElementById('startDate').addEventListener('change', validateDates);
+            document.getElementById('endDate').addEventListener('change', validateDates);
+            document.getElementById('budget').addEventListener('blur', validateBudget);
+            document.getElementById('contractorName').addEventListener('blur', validateContractorName);
+            document.getElementById('contractorEmail').addEventListener('blur', validateEmail);
+            
+            // Update dashboard when form values change
+            document.querySelectorAll('input, select, textarea').forEach(element => {
+                element.addEventListener('input', updateDashboard);
+                element.addEventListener('change', updateDashboard);
+            });
+        }
+
+        // Navigation functions
+        function goToPreviousStep() {
+            if (state.currentStep > 1) {
+                // Validate current step before leaving
+                if (validateStep(state.currentStep)) {
+                    changeStep(state.currentStep - 1);
+                }
+            }
+        }
+
+        function goToNextStep() {
+            // Validate current step before proceeding
+            if (validateStep(state.currentStep)) {
+                if (state.currentStep < state.totalSteps) {
+                    changeStep(state.currentStep + 1);
+                }
+            }
+        }
+
+        function changeStep(step) {
+            // Hide current step content
+            document.getElementById(`step${state.currentStep}Content`).classList.remove('active');
+            stepElements[state.currentStep - 1].classList.remove('active');
+            
+            // Update current step
+            state.currentStep = step;
+            
+            // Show new step content
+            document.getElementById(`step${state.currentStep}Content`).classList.add('active');
+            stepElements[state.currentStep - 1].classList.add('active');
+            
+            // Update buttons
+            prevBtn.style.display = state.currentStep === 1 ? 'none' : 'flex';
+            nextBtn.style.display = state.currentStep === state.totalSteps ? 'none' : 'flex';
+            submitBtn.style.display = state.currentStep === state.totalSteps ? 'flex' : 'none';
+            
+            // Update progress bar
+            updateProgressBar();
+            
+            // Update dashboard
+            updateDashboard();
+            
+            // If we're on the review step, populate the summary
+            if (state.currentStep === 5) {
+                populateReviewSummary();
+            }
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progressPercentage = ((state.currentStep - 1) / (state.totalSteps - 1)) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            
+            // Mark previous steps as completed
+            stepElements.forEach((step, index) => {
+                if (index < state.currentStep - 1) {
+                    step.classList.add('completed');
+                } else {
+                    step.classList.remove('completed');
+                }
+            });
+            
+            // Update completion percentage in dashboard
+            const completionPercent = Math.round((state.currentStep / state.totalSteps) * 100);
+            completionPercentEl.textContent = `${completionPercent}%`;
+        }
+
+        // Form validation
+        function validateStep(step) {
+            let isValid = true;
+            
+            // Clear previous error messages
+            document.querySelectorAll('.validation-message').forEach(el => {
+                el.textContent = '';
+                el.className = 'validation-message';
+            });
+            
+            // Step-specific validation
+            switch(step) {
+                case 1:
+                    isValid = validateStep1() && isValid;
+                    break;
+                case 2:
+                    isValid = validateStep2() && isValid;
+                    break;
+                case 3:
+                    isValid = validateStep3() && isValid;
+                    break;
+                case 4:
+                    isValid = validateStep4() && isValid;
+                    break;
+                case 5:
+                    isValid = validateStep5() && isValid;
+                    break;
+            }
+            
+            return isValid;
+        }
+
+        function validateStep1() {
+            let isValid = true;
+            
+            // Project Name validation
+            if (!validateProjectName()) isValid = false;
+            
+            // Location validation
+            if (!validateLocation()) isValid = false;
+            
+            // Date validation
+            if (!validateDates()) isValid = false;
+            
+            // Budget validation
+            if (!validateBudget()) isValid = false;
+            
+            return isValid;
+        }
+
+        function validateStep2() {
+            let isValid = true;
+            
+            // Contractor Name validation
+            if (!validateContractorName()) isValid = false;
+            
+            // Email validation
+            if (!validateEmail()) isValid = false;
+            
+            // License number validation
+            const licenseNumber = document.getElementById('licenseNumber').value.trim();
+            if (!licenseNumber) {
+                showError('licenseNumber', 'License number is required');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        function validateStep3() {
+            // Step 3 is mostly optional or with less strict validation
+            return true;
+        }
+
+        function validateStep4() {
+            // Check if at least one required document is checked
+            const requiredDocs = document.querySelectorAll('input[name="requiredDocs"]:checked');
+            if (requiredDocs.length === 0) {
+                showError('requiredDocs', 'Please select at least one required document type');
+                return false;
+            }
+            
+            return true;
+        }
+
+        function validateStep5() {
+            // Check if terms are agreed
+            const termsAgreed = document.getElementById('termsAgreement').checked;
+            if (!termsAgreed) {
+                showError('termsError', 'You must agree to the terms and conditions');
+                return false;
+            }
+            
+            return true;
+        }
+
+        // Field-specific validation functions
+        function validateProjectName() {
+            const projectName = document.getElementById('projectName').value.trim();
+            const errorEl = document.getElementById('projectNameError');
+            
+            if (!projectName) {
+                showError('projectNameError', 'Project name is required');
+                return false;
+            }
+            
+            if (projectName.length < 3) {
+                showError('projectNameError', 'Project name must be at least 3 characters');
+                return false;
+            }
+            
+            showSuccess('projectNameError', 'Valid project name');
+            return true;
+        }
+
+        function validateLocation() {
+            const location = document.getElementById('location').value.trim();
+            const errorEl = document.getElementById('locationError');
+            
+            if (!location) {
+                showError('locationError', 'Location is required');
+                return false;
+            }
+            
+            showSuccess('locationError', 'Valid location');
+            return true;
+        }
+
+        function validateDates() {
+            const startDate = new Date(document.getElementById('startDate').value);
+            const endDate = document.getElementById('endDate').value ? new Date(document.getElementById('endDate').value) : null;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            const startDateError = document.getElementById('startDateError');
+            const endDateError = document.getElementById('endDateError');
+            
+            let isValid = true;
+            
+            // Validate start date
+            if (!document.getElementById('startDate').value) {
+                showError('startDateError', 'Start date is required');
+                isValid = false;
+            } else if (startDate < today) {
+                showError('startDateError', 'Start date cannot be in the past');
+                isValid = false;
+            } else {
+                showSuccess('startDateError', 'Valid start date');
+            }
+            
+            // Validate end date if provided
+            if (endDate) {
+                if (endDate <= startDate) {
+                    showError('endDateError', 'End date must be after start date');
+                    isValid = false;
+                } else {
+                    showSuccess('endDateError', 'Valid end date');
+                }
+            }
+            
+            return isValid;
+        }
+
+        function validateBudget() {
+            const budget = parseFloat(document.getElementById('budget').value);
+            const errorEl = document.getElementById('budgetError');
+            
+            if (!budget || isNaN(budget)) {
+                showError('budgetError', 'Budget is required');
+                return false;
+            }
+            
+            if (budget < 1000) {
+                showError('budgetError', 'Budget must be at least $1,000');
+                return false;
+            }
+            
+            showSuccess('budgetError', 'Valid budget');
+            return true;
+        }
+
+        function validateContractorName() {
+            const contractorName = document.getElementById('contractorName').value.trim();
+            const errorEl = document.getElementById('contractorNameError');
+            
+            if (!contractorName) {
+                showError('contractorNameError', 'Contractor name is required');
+                return false;
+            }
+            
+            if (contractorName.length < 2) {
+                showError('contractorNameError', 'Contractor name must be at least 2 characters');
+                return false;
+            }
+            
+            showSuccess('contractorNameError', 'Valid contractor name');
+            return true;
+        }
+
+        function validateEmail() {
+            const email = document.getElementById('contractorEmail').value.trim();
+            const errorEl = document.getElementById('contractorEmailError');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                showError('contractorEmailError', 'Email is required');
+                return false;
+            }
+            
+            if (!emailRegex.test(email)) {
+                showError('contractorEmailError', 'Please enter a valid email address');
+                return false;
+            }
+            
+            showSuccess('contractorEmailError', 'Valid email address');
+            return true;
+        }
+
+        // Helper functions for validation messages
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.className = 'validation-message error';
+        }
+
+        function showSuccess(elementId, message) {
+            const successEl = document.getElementById(elementId);
+            successEl.textContent = message;
+            successEl.className = 'validation-message success';
+        }
+
+        // File handling
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            dropArea.style.borderColor = 'var(--secondary-color)';
+            dropArea.style.backgroundColor = 'rgba(87, 197, 182, 0.1)';
+        }
+
+        function handleFileDrop(e) {
+            e.preventDefault();
+            dropArea.style.borderColor = '#ddd';
+            dropArea.style.backgroundColor = 'transparent';
+            
+            const files = e.dataTransfer.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // Validate file size (max 10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`File "${file.name}" is too large. Maximum size is 10MB.`);
+                    continue;
+                }
+                
+                // Validate file type
+                const validTypes = ['application/pdf', 'application/msword', 
+                                   'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                                   'image/jpeg', 'image/png'];
+                
+                if (!validTypes.includes(file.type)) {
+                    alert(`File "${file.name}" has an unsupported format. Please upload PDF, DOC, DOCX, JPG, or PNG files.`);
+                    continue;
+                }
+                
+                // Add to uploaded files
+                state.uploadedFiles.push({
+                    name: file.name,
+                    size: formatFileSize(file.size),
+                    type: file.type
+                });
+                
+                // Add to file list
+                addFileToList(file.name, file.size, state.uploadedFiles.length - 1);
+            }
+            
+            // Clear file input
+            fileInput.value = '';
+            
+            // Update dashboard
+            updateDashboard();
+        }
+
+        function addFileToList(fileName, fileSize, index) {
+            const fileItem = document.createElement('div');
+            fileItem.className = 'file-item';
+            fileItem.innerHTML = `
+                <div class="file-name">
+                    <i class="fas fa-file"></i>
+                    <div>
+                        <div>${fileName}</div>
+                        <small>${formatFileSize(fileSize)}</small>
+                    </div>
+                </div>
+                <button type="button" class="remove-file" data-index="${index}">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            fileList.appendChild(fileItem);
+            
+            // Add event listener to remove button
+            fileItem.querySelector('.remove-file').addEventListener('click', function() {
+                const indexToRemove = parseInt(this.getAttribute('data-index'));
+                state.uploadedFiles.splice(indexToRemove, 1);
+                fileList.removeChild(fileItem);
+                
+                // Update all remove buttons' indices
+                const removeButtons = document.querySelectorAll('.remove-file');
+                removeButtons.forEach((btn, i) => {
+                    btn.setAttribute('data-index', i);
+                });
+                
+                updateDashboard();
+            });
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Dashboard update
+        function updateDashboard() {
+            // Get form values
+            const budget = parseFloat(document.getElementById('budget').value) || 0;
+            const projectValue = parseFloat(document.getElementById('projectValue').value) || 0;
+            const startDate = document.getElementById('startDate').value;
+            const endDate = document.getElementById('endDate').value;
+            const projectType = document.getElementById('projectType').value || 'Not specified';
+            const contractorName = document.getElementById('contractorName').value || 'Not specified';
+            const location = document.getElementById('location').value || 'Not specified';
+            
+            // Update dashboard values
+            totalBudgetEl.textContent = `$${budget.toLocaleString()}`;
+            projectValueEl.textContent = `$${projectValue.toLocaleString()}`;
+            
+            // Calculate duration
+            let durationDays = 0;
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                const diffTime = Math.abs(end - start);
+                durationDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            }
+            durationDaysEl.textContent = durationDays;
+            
+            // Update summary
+            summaryTypeEl.textContent = projectType.charAt(0).toUpperCase() + projectType.slice(1);
+            summaryContractorEl.textContent = contractorName;
+            summaryLocationEl.textContent = location.length > 25 ? location.substring(0, 25) + '...' : location;
+            
+            // Calculate form completion percentage
+            const requiredFields = document.querySelectorAll('[required]');
+            const filledRequiredFields = Array.from(requiredFields).filter(field => {
+                if (field.type === 'checkbox') return field.checked;
+                return field.value.trim() !== '';
+            }).length;
+            
+            const completionPercent = Math.round((filledRequiredFields / requiredFields.length) * 100);
+            completionPercentEl.textContent = `${completionPercent}%`;
+        }
+
+        // Populate review summary
+        function populateReviewSummary() {
+            const summaryEl = document.getElementById('reviewSummary');
+            
+            // Get form values
+            const formData = {
+                projectName: document.getElementById('projectName').value,
+                projectType: document.getElementById('projectType').value,
+                location: document.getElementById('location').value,
+                startDate: document.getElementById('startDate').value,
+                endDate: document.getElementById('endDate').value,
+                budget: document.getElementById('budget').value,
+                projectValue: document.getElementById('projectValue').value,
+                contractorName: document.getElementById('contractorName').value,
+                licenseNumber: document.getElementById('licenseNumber').value,
+                contractorEmail: document.getElementById('contractorEmail').value,
+                contractorPhone: document.getElementById('contractorPhone').value,
+                yearsExperience: document.getElementById('yearsExperience').value,
+                specialization: document.getElementById('specialization').value,
+                buildingHeight: document.getElementById('buildingHeight').value,
+                floors: document.getElementById('floors').value,
+                constructionMethod: document.getElementById('constructionMethod').value,
+                sustainabilityRating: document.getElementById('sustainabilityRating').value,
+                projectDescription: document.getElementById('projectDescription').value,
+                uploadedFiles: state.uploadedFiles.length
+            };
+            
+            // Format dates
+            const formatDate = (dateString) => {
+                if (!dateString) return 'Not specified';
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            };
+            
+            // Generate summary HTML
+            summaryEl.innerHTML = `
+                <h3>Project Summary</h3>
+                <div class="summary-item">
+                    <span>Project Name:</span>
+                    <span>${formData.projectName || 'Not specified'}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Project Type:</span>
+                    <span>${formData.projectType ? formData.projectType.charAt(0).toUpperCase() + formData.projectType.slice(1) : 'Not specified'}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Location:</span>
+                    <span>${formData.location || 'Not specified'}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Start Date:</span>
+                    <span>${formatDate(formData.startDate)}</span>
+                </div>
+                <div class="summary-item">
+                    <span>End Date:</span>
+                    <span>${formatDate(formData.endDate)}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Budget:</span>
+                    <span>$${parseFloat(formData.budget || 0).toLocaleString()}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Contractor:</span>
+                    <span>${formData.contractorName || 'Not specified'}</span>
+                </div>
+                <div class="summary-item">
+                    <span>License #:</span>
+                    <span>${formData.licenseNumber || 'Not specified'}</span>
+                </div>
+                <div class="summary-item">
+                    <span>Uploaded Documents:</span>
+                    <span>${formData.uploadedFiles} file(s)</span>
+                </div>
+            `;
+        }
+
+        // Show preview modal
+        function showPreview() {
+            if (!validateStep(state.currentStep)) {
+                alert('Please complete the current step before previewing.');
+                return;
+            }
+            
+            // Populate preview content
+            const previewContent = document.getElementById('previewContent');
+            previewContent.innerHTML = `
+                <h3>Construction Project Registration Preview</h3>
+                <p>This is a preview of your submission. Please review all information carefully before confirming.</p>
+                <div class="project-summary">
+                    ${document.getElementById('reviewSummary').innerHTML}
+                </div>
+                <p><strong>Note:</strong> After submission, you will receive a confirmation email with your project reference number and further instructions.</p>
+            `;
+            
+            // Show modal
+            previewModal.style.display = 'flex';
+        }
+
+        // Save draft to localStorage
+        function saveDraft() {
+            // Collect all form data
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    // If it's a checkbox with multiple values
+                    if (!Array.isArray(data[key])) {
+                        data[key] = [data[key]];
+                    }
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Add uploaded files info
+            data.uploadedFiles = state.uploadedFiles;
+            
+            // Save to localStorage
+            localStorage.setItem('constructionFormDraft', JSON.stringify(data));
+            
+            // Show confirmation
+            alert('Draft saved successfully! You can return later to complete your registration.');
+        }
+
+        // Load draft from localStorage
+        function loadDraft() {
+            const draft = localStorage.getItem('constructionFormDraft');
+            if (!draft) return;
+            
+            try {
+                const data = JSON.parse(draft);
+                
+                // Populate form fields
+                for (const key in data) {
+                    if (key === 'uploadedFiles') {
+                        // Handle uploaded files
+                        state.uploadedFiles = data.uploadedFiles || [];
+                        data.uploadedFiles.forEach((file, index) => {
+                            addFileToList(file.name, file.size, index);
+                        });
+                    } else {
+                        const element = document.querySelector(`[name="${key}"]`);
+                        if (element) {
+                            if (element.type === 'checkbox') {
+                                // Handle checkboxes
+                                if (Array.isArray(data[key])) {
+                                    // Multiple checkboxes with same name
+                                    data[key].forEach(value => {
+                                        const checkbox = document.querySelector(`[name="${key}"][value="${value}"]`);
+                                        if (checkbox) checkbox.checked = true;
+                                    });
+                                } else {
+                                    // Single checkbox
+                                    element.checked = data[key] === 'on';
+                                }
+                            } else {
+                                // Handle other input types
+                                element.value = data[key];
+                            }
+                        }
+                    }
+                }
+                
+                console.log('Draft loaded successfully');
+            } catch (error) {
+                console.error('Error loading draft:', error);
+            }
+        }
+
+        // Handle form submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            // Validate all steps
+            let allValid = true;
+            for (let i = 1; i <= state.totalSteps; i++) {
+                if (!validateStep(i)) {
+                    allValid = false;
+                }
+            }
+            
+            if (!allValid) {
+                alert('Please fix all validation errors before submitting.');
+                changeStep(1); // Go back to first step to see errors
+                return;
+            }
+            
+            // Show preview modal instead of submitting directly
+            showPreview();
+        }
+
+        // Confirm submission
+        function confirmSubmission() {
+            // Collect all form data
+            const formData = new FormData(form);
+            const data = {};
+            
+            for (let [key, value] of formData.entries()) {
+                if (data[key]) {
+                    // If it's a checkbox with multiple values
+                    if (!Array.isArray(data[key])) {
+                        data[key] = [data[key]];
+                    }
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            }
+            
+            // Add uploaded files info
+            data.uploadedFiles = state.uploadedFiles;
+            
+            // Generate project ID
+            const projectId = 'CON-' + Date.now().toString().substr(-8);
+            data.projectId = projectId;
+            data.submissionDate = new Date().toISOString();
+            
+            // In a real application, you would send this data to a server
+            // For this demo, we'll simulate submission and show a success message
+            
+            // Clear draft from localStorage
+            localStorage.removeItem('constructionFormDraft');
+            
+            // Close modal
+            previewModal.style.display = 'none';
+            
+            // Show success message
+            alert(`Project registration submitted successfully!\n\nYour Project ID: ${projectId}\n\nA confirmation email has been sent to ${data.contractorEmail}.`);
+            
+            // Reset form (in a real app, you might redirect to a confirmation page)
+            form.reset();
+            state.uploadedFiles = [];
+            fileList.innerHTML = '';
+            changeStep(1);
+            updateDashboard();
+        }
+
+        // Print form
+        function printForm() {
+            window.print();
+        }
+
+        // Initialize the application when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

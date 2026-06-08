@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Student Course Enrollment Form</title>
+    </head>
+
+    <body>
+        <h1>Student Course Enrollment Form</h1>
+        <form action="/submit_enrollment" method="post">
+            <label for="student_full_name">Student Full Name:</label><br>
+            <input type="text" id="student_full_name" name="student_full_name" placeholder="Enter student full name" required><br><br>
+
+            <label for="student_id">Student ID:</label><br>
+            <input type="text" id="student_id" name="student_id" placeholder="Enter student ID" minlength="10" required><br><br>
+
+            <label for="Choose_major">Choose Major:</label><br>
+            <input type="radio" id="Choose_major" name="Choose_major" value="Architecture" required>
+            <label for="Architecture">Architecture</label><br>
+            <input type="radio" id="Choose_major" name="Choose_major" value="Civil Engineering">
+            <label for="Civil Engineering">Civil Engineering</label><br>
+            <input type="radio" id="Choose_major" name="Choose_major" value="Construction Studies">
+            <label for="Construction Studies">Construction Studies</label><br>
+            <input type="radio" id="Choose_major" name="Choose_major" value="Project Management">
+            <label for="Project Management">Project Management</label><br><br>
+
+            <!-- I need to get into contact with people who do each courses and see their list of courses -->
+            <label for="Courses_to_enroll">Courses to Enroll:</label><br>
+            <input type="checkbox" id="Courses_to_enroll" name="Courses_to_enroll" value="Course 1">
+            <label for="Course 1">Course 1</label><br>
+            <input type="checkbox" id="Courses_to_enroll" name="Courses_to_enroll" value="Course 2">
+            <label for="Course 2">Course 2</label><br>
+            <input type="checkbox" id="Courses_to_enroll" name="Courses_to_enroll" value="Course 3">
+            <label for="Course 3">Course 3</label><br>
+            <input type="checkbox" id="Courses_to_enroll" name="Courses_to_enroll" value="Course 4">
+            <label for="Course 4">Course 4</label><br><br>
+
+            <label for="Year_of_study">Year of Study:</label><br>
+            <select id="Year_of_study" name="Year_of_study" required>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="Honours">Honours</option>
+            </select><br><br>
+
+            <label for="student_email">Student Email:</label><br>
+            <input type="email" id="student_email" name="student_email" placeholder="Enter student email" required><br><br>
+
+
+            <input type="submit" value="Enroll">
+            <input type="reset" value="Reset">
+        </form>
+    </body>
+
+</html>
