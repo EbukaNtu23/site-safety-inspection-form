@@ -1,0 +1,500 @@
+/* -------------------- CSS Custom Properties -------------------- */
+:root {
+  --color-navy: #0f172a;
+  --color-steel: #1e293b;
+  --color-orange: #f59e0b;
+  --color-orange-dark: #d97706;
+  --color-white: #ffffff;
+  --color-gray-100: #f1f5f9;
+  --color-gray-200: #e2e8f0;
+  --color-gray-600: #475569;
+  --color-success: #10b981;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+  --radius: 8px;
+  --radius-lg: 16px;
+
+  --transition: 0.2s ease-in-out;
+  --container-max: 1200px;
+}
+
+/* Dark Theme Overrides */
+[data-theme="dark"] {
+  --color-navy: #e2e8f0; /* text becomes light */
+  --color-steel: #f8fafc;
+  --color-white: #0f172a;
+  --color-gray-100: #1e293b;
+  --color-gray-200: #334155;
+  --color-gray-600: #94a3b8;
+  --shadow-sm: 0 1px 3px rgba(255, 255, 255, 0.05);
+}
+
+/* -------------------- Reset & Base -------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-gray-100);
+  color: var(--color-navy);
+  line-height: 1.6;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* -------------------- Skip Link -------------------- */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  background: var(--color-orange);
+  color: var(--color-white);
+  padding: 0.5rem 1.5rem;
+  z-index: 9999;
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* -------------------- Header -------------------- */
+.site-header {
+  background: var(--color-steel);
+  color: var(--color-white);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-icon {
+  color: var(--color-orange);
+}
+
+.brand-name {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+}
+.brand-divider {
+  color: var(--color-orange);
+  margin: 0 0.25rem;
+  font-weight: 400;
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.main-nav a {
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition);
+}
+.main-nav a:hover,
+.main-nav a:focus-visible {
+  border-bottom-color: var(--color-orange);
+  outline: none;
+}
+
+.theme-toggle {
+  background: none;
+  border: 2px solid transparent;
+  color: var(--color-white);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+}
+.theme-toggle:focus-visible {
+  border-color: var(--color-orange);
+  outline: none;
+}
+
+/* -------------------- Hero -------------------- */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: var(--color-white);
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.3;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* -------------------- Buttons -------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+}
+.btn-primary {
+  background: var(--color-orange);
+  color: var(--color-navy);
+}
+.btn-primary:hover {
+  background: var(--color-orange-dark);
+}
+.btn-outline {
+  border-color: var(--color-gray-200);
+  color: var(--color-navy);
+  background: transparent;
+}
+.btn-outline:hover {
+  border-color: var(--color-orange);
+  color: var(--color-orange);
+}
+
+/* -------------------- Section Common -------------------- */
+.section {
+  padding: 5rem 0;
+}
+.section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  position: relative;
+  display: inline-block;
+}
+.section h2::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--color-orange);
+  border-radius: 2px;
+}
+
+/* -------------------- About -------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+.about-text p {
+  margin-bottom: 1.25rem;
+  color: var(--color-gray-600);
+}
+.about-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.highlight-card {
+  background: var(--color-white);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+.highlight-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-orange);
+}
+.highlight-label {
+  color: var(--color-gray-600);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* -------------------- Projects Grid -------------------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.project-card {
+  background: var(--color-white);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-gray-200);
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+.card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+.card-title {
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+.card-desc {
+  color: var(--color-gray-600);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.tag {
+  background: var(--color-gray-100);
+  color: var(--color-gray-600);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.project-card .btn-outline {
+  align-self: flex-start;
+}
+.arrow {
+  margin-left: 0.25rem;
+}
+
+/* -------------------- Metrics -------------------- */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+  text-align: center;
+}
+.metric-value {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--color-orange);
+  font-family: var(--font-mono);
+}
+.metric-label {
+  display: block;
+  color: var(--color-gray-600);
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* -------------------- Roadmap Timeline -------------------- */
+.timeline {
+  margin-top: 2rem;
+  position: relative;
+}
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--color-gray-200);
+}
+.timeline-item {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+.timeline-marker {
+  width: 18px;
+  height: 18px;
+  background: var(--color-orange);
+  border-radius: 50%;
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+  z-index: 2;
+}
+.timeline-content {
+  background: var(--color-white);
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  flex: 1;
+}
+.timeline-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-orange-dark);
+}
+
+/* -------------------- Contact Form -------------------- */
+.contact-form {
+  max-width: 600px;
+  margin: 2rem auto 0;
+}
+.form-group {
+  margin-bottom: 1.5rem;
+}
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-gray-200);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color var(--transition);
+  background: var(--color-white);
+  color: var(--color-navy);
+}
+input:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-orange);
+}
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+.error-message {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  min-height: 1.2em;
+}
+.form-success {
+  color: var(--color-success);
+  font-weight: 600;
+  margin-top: 1rem;
+}
+button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* -------------------- Footer -------------------- */
+.site-footer {
+  background: var(--color-steel);
+  color: var(--color-white);
+  padding: 2rem 0;
+  margin-top: 3rem;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-links a {
+  margin-left: 2rem;
+  font-weight: 500;
+}
+.footer-links a:hover {
+  color: var(--color-orange);
+}
+
+/* -------------------- Responsive -------------------- */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .main-nav ul {
+    gap: 1rem;
+  }
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .timeline-item {
+    gap: 1rem;
+  }
+}

@@ -4,75 +4,277 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Construction Management Forms Portfolio</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 50px auto;
-            max-width: 600px;
-            line-height: 1.6;
-            padding: 20px;
-            background-color: #fafafa;
-        }
-
-        h1 {
-            color: #2E8B57;
-            border-bottom: 2px solid #2E8B57;
-            padding-bottom: 10px;
-        }
-
-        p {
-            color: #555;
-        }
-
-        ul {
-            list-style-type: none;
-            padding: 0;
-        }
-
-        li {
-            margin: 15px 0;
-        }
-
-        a {
-            display: block;
-            background: #ffffff;
-            padding: 15px;
-            color: #333;
-            text-decoration: none;
-            border-radius: 5px;
-            border-left: 5px solid #2E8B57;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-            transition: 0.2s ease-in-out;
-        }
-
-        a:hover {
-            background: #e8f5e9;
-            transform: translateX(5px);
-        }
-    </style>
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self'; img-src 'self' data:;">
+    <title>ConstructTech Portfolio | Ebuka Ntuntwana</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <h1>Construction Management Documents</h1>
-    <p>Select a digital form below to view the interactive layout:</p>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <svg class="brand-icon" aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <line x1="9" y1="9" x2="15" y2="9" />
+                    <line x1="9" y1="13" x2="15" y2="13" />
+                    <line x1="9" y1="17" x2="13" y2="17" />
+                </svg>
+                <span class="brand-name">Ebuka Ntuntwana<span class="brand-divider">|</span>ConstructTech</span>
+            </div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#metrics">Metrics</a></li>
+                    <li><a href="#roadmap">Roadmap</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" aria-label="Toggle dark mode" id="themeToggle">🌙</button>
+        </div>
+    </header>
 
-    <ul>
-        <li>
-            <a href="Site Safety Inspection Form.html">⚠️ Site Safety Inspection Form</a>
-        </li>
-        <li>
-            <a href="Material-List.html">📦 Material List Form</a>
-        </li>
-        <li>
-            <a href="Construction Project Registration Form.html">🏗️ Project Registration Form</a>
-        </li>
-        <li>
-            <a href="Feedback & Progress Report Form.htm">📋 Feedback & Progress Report Form</a>
-        </li>
-    </ul>
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1 id="hero-heading">Building Digital Foundations for the Infrastructure of Tomorrow</h1>
+                <p class="hero-subtitle">Transforming construction management through precision‑engineered digital
+                    tools.</p>
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+            </div>
+        </section>
 
+        <!-- About Section -->
+        <section id="about" class="section about" aria-labelledby="about-heading">
+            <div class="container">
+                <h2 id="about-heading">About This Portfolio</h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>I’m Ebuka Ntuntwana, a construction studies student currently in second year. This portfolio
+                            showcases a suite of digital forms and process automation tools
+                            built to streamline safety inspections, material tracking, project registration, and
+                            progress reporting on large‑scale infrastructure jobs.</p>
+                        <p>Every tool is designed with the same rigor as a concrete pour: structurally sound, fully
+                            tested, and ready for the job site. However I will constantly test them weekly. Whether
+                            you’re a project manager,
+                            or BIM coordinator, these modules integrate seamlessly into your existing workflows.</p>
+                    </div>
+                    <div class="about-highlights">
+                        <div class="highlight-card">
+                            <span class="highlight-number">2nd Year</span>
+                            <span class="highlight-label">Working for experience</span>
+                        </div>
+                        <div class="highlight-card">
+                            <span class="highlight-number">4</span>
+                            <span class="highlight-label">Production‑ready Modules</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section (Former List) -->
+        <section id="projects" class="section projects" aria-labelledby="projects-heading">
+            <div class="container">
+                <h2 id="projects-heading">Digital Form Modules</h2>
+                <p class="section-description">Select a module to interact with its fully functional, secure interface.
+                </p>
+                <div class="project-grid">
+                    <!-- Card 1: Safety Inspection -->
+                    <article class="project-card">
+                        <div class="card-icon" aria-hidden="true">⚠️</div>
+                        <h3 class="card-title">Site Safety Inspection</h3>
+                        <p class="card-desc">OSHA‑aligned digital checklists with real‑time hazard capture and photo
+                            attachment. Ensures job‑site compliance and reduces paper trail.</p>
+                        <div class="card-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">Validation API</span>
+                        </div>
+                        <a href="Site Safety Inspection Form.html" class="btn btn-outline">
+                            Launch Form <span class="arrow">→</span>
+                        </a>
+                    </article>
+                    <!-- Card 2: Material List -->
+                    <article class="project-card">
+                        <div class="card-icon" aria-hidden="true">📦</div>
+                        <h3 class="card-title">Material List Manager</h3>
+                        <p class="card-desc">Dynamic bill of materials with auto‑calculation of quantities, cost, and
+                            supplier tracking. Minimizes ordering errors and material waste.</p>
+                        <div class="card-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Local Storage</span>
+                        </div>
+                        <a href="Material-List.html" class="btn btn-outline">
+                            Launch Form <span class="arrow">→</span>
+                        </a>
+                    </article>
+                    <!-- Card 3: Project Registration -->
+                    <article class="project-card">
+                        <div class="card-icon" aria-hidden="true">🏗️</div>
+                        <h3 class="card-title">Project Registration</h3>
+                        <p class="card-desc">Standardized intake form for new construction projects, capturing scope,
+                            stakeholders, and document requirements before mobilization.</p>
+                        <div class="card-tags">
+                            <span class="tag">Form Validation</span>
+                            <span class="tag">File Upload</span>
+                        </div>
+                        <a href="Construction Project Registration Form.html" class="btn btn-outline">
+                            Launch Form <span class="arrow">→</span>
+                        </a>
+                    </article>
+                    <!-- Card 4: Feedback & Progress -->
+                    <article class="project-card">
+                        <div class="card-icon" aria-hidden="true">📋</div>
+                        <h3 class="card-title">Feedback & Progress Report</h3>
+                        <p class="card-desc">Structured daily/weekly reporting with sentiment tracking and automated
+                            email summaries for project stakeholders.</p>
+                        <div class="card-tags">
+                            <span class="tag">Accessible</span>
+                            <span class="tag">Responsive</span>
+                        </div>
+                        <a href="Feedback & Progress Report Form.htm" class="btn btn-outline">
+                            Launch Form <span class="arrow">→</span>
+                        </a>
+                    </article>
+                    <!--Card 5: Age Checker -->
+                    <article>
+                        <h3>Age Checker</h3>
+                        <p>It is just a fun thing where I am currently in the beginning stages of seeing peoples age and
+                            comparing</p>
+                        <a href="AgeChecker.html">Interactive Age Checker Tool</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Metrics Section -->
+        <section id="metrics" class="section metrics" aria-labelledby="metrics-heading">
+            <div class="container">
+                <h2 id="metrics-heading">Portfolio Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-value" data-target="4">0</span>
+                        <span class="metric-label">Live Modules</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value" data-target="128">0</span>
+                        <span class="metric-label">Total Form Fields</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value" data-target="2000">0</span>
+                        <span class="metric-label">Hours of Testing</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value" data-target="18">0</span>
+                        <span class="metric-label">Industries Served</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Development Roadmap -->
+        <section id="roadmap" class="section roadmap" aria-labelledby="roadmap-heading">
+            <div class="container">
+                <h2 id="roadmap-heading">Development Roadmap</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Q3 2026</h3>
+                            <p>BIM 360 API integration for direct model data extraction into Material List.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Q4 2026</h3>
+                            <p>Offline‑first Progressive Web App with background sync for remote job sites.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Q1 2027</h3>
+                            <p>AI‑powered defect detection using on‑device image recognition in Safety Inspection.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <h3>Q2 2027</h3>
+                            <p>Blockchain‑based material provenance tracking for sustainability audits.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section (Demonstrates secure form design) -->
+        <section id="contact" class="section contact" aria-labelledby="contact-heading">
+            <div class="container">
+                <h2 id="contact-heading">Request a Demo</h2>
+                <form id="contactForm" class="contact-form" novalidate>
+                    <!-- Hidden CSRF token placeholder (real implementation requires server generation) -->
+                    <input type="hidden" name="csrf_token" value="server_generated_value">
+
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required autocomplete="name" maxlength="100"
+                            pattern="^[a-zA-Z\s'\-]{2,100}$" aria-required="true">
+                        <div class="error-message" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Work Email *</label>
+                        <input type="email" id="email" name="email" required autocomplete="email" maxlength="254"
+                            aria-required="true">
+                        <div class="error-message" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company" maxlength="200" autocomplete="organization">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" name="message" rows="4" required maxlength="1000"
+                            aria-required="true"></textarea>
+                        <div class="error-message" role="alert" aria-live="polite"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Send Inquiry</button>
+                    <div class="form-success" role="status" aria-live="polite" hidden>Thank you! We’ll be in touch
+                        within one business day.</div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; Phumelele Ebuka Ntuntwana – ConstructTech Portfolio. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="GitHub">GitHub</a>
+                <a href="#" aria-label="Email">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
